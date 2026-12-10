@@ -157,6 +157,7 @@ public class ModEnglishTranslationProvider extends AbstractModonomiconLanguagePr
         this.add("block.iljatech.crushed_aluminium_ore", "Crushed Raw Aluminium");
         this.add("block.iljatech.crushed_chrome_ore", "Crushed Raw Chromium");
         this.add("block.iljatech.mechanical_arm", "Mechanical Arm");
+        this.add("block.iljatech.glass_tank", "Small Fluid Tank");
         this.add("effect.iljatech.stunned", "Stunned");
         this.add("subtitles.iljatech.bellows_inhale", "Bellows Inhale");
         this.add("subtitles.iljatech.bellows_exhale", "Bellows Exhale");

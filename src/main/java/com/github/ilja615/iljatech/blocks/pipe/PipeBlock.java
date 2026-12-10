@@ -1,27 +1,34 @@
 package com.github.ilja615.iljatech.blocks.pipe;
 
-import com.github.ilja615.iljatech.blocks.wire.WireBlock;
-import com.github.ilja615.iljatech.blocks.wire.WirePlacementHelper;
-import com.github.ilja615.iljatech.blocks.wire.WireShape;
-import java.nio.channels.Pipe;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
-public class PipeBlock  extends Block {
-    public static final EnumProperty<PipeShape> PIPE_SHAPE = EnumProperty.create("pipe_shape", PipeShape.class);
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
+public class PipeBlock extends Block
+{
+    public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
+    public static final BooleanProperty UP = BlockStateProperties.UP;
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
+    public static final BooleanProperty EAST = BlockStateProperties.EAST;
+    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
+    public static final BooleanProperty WEST = BlockStateProperties.WEST;
 
     protected static final Map<Direction, VoxelShape> OUTLINE_SHAPES;
 
@@ -39,67 +46,102 @@ public class PipeBlock  extends Block {
     }
     protected static final VoxelShape CORE_AABB = Block.box(3.0d, 3.0d, 3.0d, 13.0d, 13.0d, 13.0d);
 
-    public PipeBlock(Properties settings) {
+
+    public PipeBlock(Properties settings)
+    {
         super(settings);
-        this.registerDefaultState(this.stateDefinition.any().setValue(PIPE_SHAPE, PipeShape.UP_DOWN));
+        this.registerDefaultState(this.defaultBlockState()
+                .setValue(DOWN, false)
+                .setValue(UP, false)
+                .setValue(NORTH, false)
+                .setValue(EAST, false)
+                .setValue(SOUTH, false)
+                .setValue(WEST, false)
+                );
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
-        PipeShape pipeshape = state.getValue(PIPE_SHAPE);
-        return Shapes.or(CORE_AABB, OUTLINE_SHAPES.get(pipeshape.getDirection1()), OUTLINE_SHAPES.get(pipeshape.getDirection2()));
+        VoxelShape voxelShape = CORE_AABB;
+
+        for (Direction direction : Direction.values()) {
+            if (hasFace(state, direction)) {
+                voxelShape = Shapes.or(voxelShape, (VoxelShape)OUTLINE_SHAPES.get(direction));
+            }
+        }
+
+        return voxelShape.isEmpty() ? Shapes.block() : voxelShape;
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        Direction direction = ctx.getClickedFace().getOpposite();
+        BlockPos targetPos = ctx.getClickedPos().relative(direction);
+        BlockState state = this.defaultBlockState();
+
+        if (isPipe(ctx.getLevel().getBlockState(targetPos)))
+            state = state.setValue(getFaceProperty(direction), true);
+
+        return state;
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        BlockState blockstate = this.defaultBlockState();
-        Direction dir1 = ctx.getClickedFace().getOpposite();
-        Direction dir2 = ctx.getNearestLookingDirection().getOpposite();
-        PipeShape pipeshape = null;
-        if ((dir1 == Direction.NORTH && dir2 == Direction.SOUTH) || (dir2 == Direction.NORTH && dir1 == Direction.SOUTH))
-            pipeshape = PipeShape.NORTH_SOUTH;
-        if ((dir1 == Direction.NORTH && dir2 == Direction.EAST) || (dir2 == Direction.NORTH && dir1 == Direction.EAST))
-            pipeshape = PipeShape.NORTH_EAST;
-        if ((dir1 == Direction.NORTH && dir2 == Direction.WEST) || (dir2 == Direction.NORTH && dir1 == Direction.WEST))
-            pipeshape = PipeShape.NORTH_WEST;
-        if ((dir1 == Direction.EAST && dir2 == Direction.WEST) || (dir2 == Direction.EAST && dir1 == Direction.WEST))
-            pipeshape = PipeShape.EAST_WEST;
-        if ((dir1 == Direction.UP && dir2 == Direction.DOWN) || (dir2 == Direction.UP && dir1 == Direction.DOWN))
-            pipeshape = PipeShape.UP_DOWN;
-        if ((dir1 == Direction.SOUTH && dir2 == Direction.EAST) || (dir2 == Direction.SOUTH && dir1 == Direction.EAST))
-            pipeshape = PipeShape.SOUTH_EAST;
-        if ((dir1 == Direction.SOUTH && dir2 == Direction.WEST) || (dir2 == Direction.SOUTH && dir1 == Direction.WEST))
-            pipeshape = PipeShape.SOUTH_WEST;
-        if ((dir1 == Direction.NORTH && dir2 == Direction.UP) || (dir2 == Direction.NORTH && dir1 == Direction.UP))
-            pipeshape = PipeShape.NORTH_UP;
-        if ((dir1 == Direction.NORTH && dir2 == Direction.DOWN) || (dir2 == Direction.NORTH && dir1 == Direction.DOWN))
-            pipeshape = PipeShape.NORTH_DOWN;
-        if ((dir1 == Direction.EAST && dir2 == Direction.UP) || (dir2 == Direction.EAST && dir1 == Direction.UP))
-            pipeshape = PipeShape.EAST_UP;
-        if ((dir1 == Direction.EAST && dir2 == Direction.DOWN) || (dir2 == Direction.EAST && dir1 == Direction.DOWN))
-            pipeshape = PipeShape.EAST_DOWN;
-        if ((dir1 == Direction.SOUTH && dir2 == Direction.UP) || (dir2 == Direction.SOUTH && dir1 == Direction.UP))
-            pipeshape = PipeShape.SOUTH_UP;
-        if ((dir1 == Direction.SOUTH && dir2 == Direction.DOWN) || (dir2 == Direction.SOUTH && dir1 == Direction.DOWN))
-            pipeshape = PipeShape.SOUTH_DOWN;
-        if ((dir1 == Direction.WEST && dir2 == Direction.UP) || (dir2 == Direction.WEST && dir1 == Direction.UP))
-            pipeshape = PipeShape.WEST_UP;
-        if ((dir1 == Direction.WEST && dir2 == Direction.DOWN) || (dir2 == Direction.WEST && dir1 == Direction.DOWN))
-            pipeshape = PipeShape.WEST_DOWN;
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
 
-        return blockstate.setValue(PIPE_SHAPE, pipeshape);
+        if (level.isClientSide)
+            return;
+
+        for (Direction direction : Direction.values()) {
+            if (!hasFace(state, direction))
+                continue;
+
+            BlockPos neighborPos = pos.relative(direction);
+            BlockState neighborState = level.getBlockState(neighborPos);
+
+            if (isPipe(neighborState)) {
+                // cause neighbor to also connect
+                BooleanProperty property = getFaceProperty(direction.getOpposite());
+                level.setBlockAndUpdate(neighborPos, neighborState.setValue(property, true));
+            }
+        }
     }
 
-    public static boolean isPipe(Level world, BlockPos pos) {
-        return isPipe(world.getBlockState(pos));
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, block, neighborPos, movedByPiston);
+
+        if (level.isClientSide)
+            return;
+
+        for (Direction direction : Direction.values()) {
+            if (!pos.relative(direction).equals(neighborPos))
+                continue;
+
+            if (hasFace(state, direction) && !isPipe(level.getBlockState(neighborPos))) {
+                // disconnect
+                level.setBlockAndUpdate(pos, state.setValue(getFaceProperty(direction), false));
+            }
+            break;
+        }
     }
 
-    public static boolean isPipe(BlockState blockState) {
-        return blockState.getBlock() instanceof PipeBlock;
+    public boolean isPipe(BlockState state) {
+        return state.getBlock() instanceof PipeBlock;
+    }
+
+    public static boolean hasFace(BlockState blockState, Direction direction) {
+        BooleanProperty booleanProperty = getFaceProperty(direction);
+        return blockState.hasProperty(booleanProperty) && (Boolean)blockState.getValue(booleanProperty);
+    }
+
+    public static BooleanProperty getFaceProperty(Direction direction) {
+        return (BooleanProperty) net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(direction);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(PIPE_SHAPE);
+        builder.add(DOWN, UP, NORTH, EAST, SOUTH, WEST);
     }
 }

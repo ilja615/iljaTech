@@ -32,7 +32,8 @@ public class IljaTechClient implements ClientModInitializer {
 				ModBlocks.PULVERIZER_MILL, ModBlocks.FLAX_SEEDS, ModBlocks.FLAX, ModBlocks.SPINNING_FRAME,
 				ModBlocks.ACACIA_FRAME, ModBlocks.BAMBOO_FRAME, ModBlocks.BIRCH_FRAME, ModBlocks.CHERRY_FRAME, ModBlocks.CRIMSON_FRAME,
 				ModBlocks.DARK_OAK_FRAME, ModBlocks.JUNGLE_FRAME, ModBlocks.MANGROVE_FRAME, ModBlocks.OAK_FRAME, ModBlocks.SPRUCE_FRAME, ModBlocks.WARPED_FRAME,
-				ModBlocks.SAWDUST, ModBlocks.RESEARCH_TABLE, ModBlocks.BLUEPRINT_TABLE, ModBlocks.RUBBLE, ModBlocks.ROPE, ModBlocks.MECHANICAL_ARM);
+				ModBlocks.SAWDUST, ModBlocks.RESEARCH_TABLE, ModBlocks.BLUEPRINT_TABLE, ModBlocks.RUBBLE, ModBlocks.ROPE, ModBlocks.MECHANICAL_ARM,
+				ModBlocks.GLASS_TANK);
 
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(),
 				ModBlocks.WINDMILL_SAIL);
@@ -43,6 +44,7 @@ public class IljaTechClient implements ClientModInitializer {
 		BlockEntityRenderers.register(ModBlockEntityTypes.CONVEYOR_BELT, ConveyorBeltRenderer::new);
 		BlockEntityRenderers.register(ModBlockEntityTypes.SIFTER, SifterRenderer::new);
 		BlockEntityRenderers.register(ModBlockEntityTypes.RUBBLE, RubbleRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntityTypes.SIMPLE_TANK, SimpleTankRenderer::new);
 
 		// Register particle factories
 		ParticleFactoryRegistry.getInstance().register(ModParticles.STAR, StarParticle.Factory::new);
@@ -58,6 +60,7 @@ public class IljaTechClient implements ClientModInitializer {
 		MenuScreens.register(ModScreenHandlerTypes.CARPENTRY, CarpentryScreen::new);
 		MenuScreens.register(ModScreenHandlerTypes.RESEARCH, BlueprintSelectionScreen::new);
 		MenuScreens.register(ModScreenHandlerTypes.MECHANICAL_ARM, MechanicalArmScreen::new);
+		MenuScreens.register(ModScreenHandlerTypes.SIMPLE_TANK, SimpleTankScreen::new);
 
 		// Register fluid render handlers
 		FluidRenderHandlerRegistry.INSTANCE.register(ModFluids.STILL_CREOSOTE_OIL, ModFluids.FLOWING_CREOSOTE_OIL, new SimpleFluidRenderHandler(

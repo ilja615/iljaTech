@@ -1,26 +1,27 @@
 package com.github.ilja615.iljatech.blocks.funnel;
 
-import com.github.ilja615.iljatech.blocks.pipe.PipeBlock;
 import com.github.ilja615.iljatech.blocks.pipe.PipeShape;
 import com.github.ilja615.iljatech.init.ModBlockEntityTypes;
-import com.github.ilja615.iljatech.init.ModParticles;
 import com.github.ilja615.iljatech.util.TickableBlockEntity;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CauldronBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -28,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class FunnelBlockEntity  extends BlockEntity implements TickableBlockEntity {
     private int ticks = 0;
+    private final static int MAX_N_ITER = 100;
 
     public FunnelBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.FUNNEL, pos, state);
@@ -39,9 +41,28 @@ public class FunnelBlockEntity  extends BlockEntity implements TickableBlockEnti
 
     @Override
     public void tick() {
-        if (ticks++ % 20 == 0) {
-            // Check if there is water above
-            if (!level.getFluidState(worldPosition.above()).is(Fluids.WATER) && !level.getBlockState(worldPosition.above()).is(Blocks.WATER_CAULDRON))
+
+    }
+    /*@Override
+    public void tick() {
+        if (ticks++ > 20) {
+            ticks = 0;
+            // Check if there is water or fluid tank above
+            BlockPos abovePos = worldPosition.above();
+            boolean isFluidPresent = false;
+            if (level.getFluidState(abovePos).is(Fluids.WATER) || level.getBlockState(abovePos).is(Blocks.WATER_CAULDRON))
+                isFluidPresent = true;
+
+            Storage<FluidVariant> source = FluidStorage.SIDED.find(level, abovePos, Direction.DOWN);
+            if (source != null)
+                for (StorageView<FluidVariant> view : source) {
+                    if (!view.isResourceBlank()) {
+                        isFluidPresent = true;
+                        break;
+                    }
+                }
+
+            if (!isFluidPresent || source == null)
                 return;
 
             BlockPos.MutableBlockPos nextPos = new BlockPos.MutableBlockPos();
@@ -50,11 +71,11 @@ public class FunnelBlockEntity  extends BlockEntity implements TickableBlockEnti
             int niter = 0;
 
             // Pipe liquid transfer
-            float hydrostaticPressure = 0.1f;
-            while (niter < 100) {
+            float hydrostaticPressure = 0.3f;
+            while (niter < MAX_N_ITER && hydrostaticPressure > 0.0f) {
                 if (!(level.getBlockState(nextPos).getBlock() instanceof PipeBlock))
                     break;
-                PipeShape pipeShape = level.getBlockState(nextPos).getValue(PipeBlock.PIPE_SHAPE);
+                PipeShape pipeShape = level.getBlockState(nextPos).getValue(OldPipeBlock.PIPE_SHAPE);
                 Direction pipeDir1 = pipeShape.getDirection1();
                 Direction pipeDir2 = pipeShape.getDirection2();
                 if (pipeDir1.getOpposite() == thisDirection) {
@@ -65,35 +86,125 @@ public class FunnelBlockEntity  extends BlockEntity implements TickableBlockEnti
                     thisDirection = pipeDir1;
                 }
                 if (thisDirection == Direction.DOWN)
-                    hydrostaticPressure += 0.1f;
+                    hydrostaticPressure += 0.1f; // Roughly 0.1 bar per meter of water
                 else if (thisDirection == Direction.UP)
-                    hydrostaticPressure -= 0.2f;
+                    hydrostaticPressure -= 0.1f;
                 else
                     hydrostaticPressure -= 0.01f;
 
                 niter++;
             }
-            if (level.getBlockState(nextPos).isAir()) {
-                if (!level.isClientSide) {
-                    double px = thisDirection.getAxis() == Direction.Axis.X ? nextPos.getX() + 0.5d - 0.5d * thisDirection.getStepX() : nextPos.getX() + level.random.nextFloat() * 0.5f + 0.25f;
-                    double py = thisDirection.getAxis() == Direction.Axis.Y ? nextPos.getY() + 0.5d - 0.5d * thisDirection.getStepY() : nextPos.getY() + level.random.nextFloat() * 0.25f + 0.25f;
-                    double pz = thisDirection.getAxis() == Direction.Axis.Z ? nextPos.getZ() + 0.5d - 0.5d * thisDirection.getStepZ() : nextPos.getZ() + level.random.nextFloat() * 0.5f + 0.25f;
-                    ((ServerLevel) level).sendParticles(ParticleTypes.DRIPPING_WATER, px, py, pz, level.random.nextInt(3), 0.1f, 0.1f, 0.1f, 0.0);
-                }
-            } else if (ticks >= 100 && hydrostaticPressure >= 0) {
+            if (hydrostaticPressure <= 0.0f || niter >= MAX_N_ITER)
+                return;
+
+            Storage<FluidVariant> destination = FluidStorage.SIDED.find(level, nextPos, thisDirection.getOpposite());
+            boolean transferred = false;
+            if (destination != null)
+                transferred = transferFluid(source, destination, 8100) > 0;
+            if (!transferred) // as second option it tries cauldron
+                transferred = transferToCauldron(source, nextPos);
+
+            if (transferred) {
                 ticks = 0;
-                if (level.getBlockState(worldPosition.above()).is(Blocks.WATER_CAULDRON)) {
-                    LayeredCauldronBlock.lowerFillLevel(level.getBlockState(worldPosition.above()), level, worldPosition.above());
-                }
-                if (level.getBlockState(nextPos).getBlock() instanceof CauldronBlock) {
-                    level.setBlockAndUpdate(nextPos, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MIN_FILL_LEVEL));
-                } else if (level.getBlockState(nextPos).getBlock() instanceof LayeredCauldronBlock && level.getBlockState(nextPos).is(Blocks.WATER_CAULDRON)) {
-                    int a = level.getBlockState(nextPos).getValue(LayeredCauldronBlock.LEVEL);
-                    level.setBlockAndUpdate(nextPos, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, Math.min(LayeredCauldronBlock.MAX_FILL_LEVEL, a + 1)));
-                }
                 update();
             }
         }
+    }*/
+
+    private long transferFluid(Storage<FluidVariant> source, Storage<FluidVariant> destination, long maxAmount) {
+        if (source == null || destination == null)
+            return 0;
+
+        for (StorageView<FluidVariant> view : source) {
+            if (view.isResourceBlank())
+                continue;
+
+            FluidVariant fluid = view.getResource();
+            long amount = Math.min(view.getAmount(), maxAmount);
+
+            // how much can the destination accept
+            long accepted = 0;
+            try (Transaction simulation = Transaction.openOuter()) {
+                accepted = destination.insert(fluid, amount, simulation);
+            }
+            if (accepted <= 0)
+                continue;
+
+            // Actually try to transfer the fluid
+            try (Transaction transaction = Transaction.openOuter()) {
+                long extracted = source.extract(fluid, accepted, transaction);
+                if (extracted <= 0)
+                    continue;
+                long inserted = destination.insert(fluid, extracted, transaction);
+                if (inserted == extracted) {
+                    transaction.commit();
+                    return inserted;
+                }
+            }
+        }
+        return 0;
+    }
+
+    private boolean transferToCauldron(Storage<FluidVariant> source, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        boolean emptyCauldron = state.is(Blocks.CAULDRON);
+        boolean waterCauldron = state.is(Blocks.WATER_CAULDRON);
+
+        // determine the cauldron's current capacity.
+        if (!emptyCauldron && !waterCauldron)
+            return false;
+        int waterFillLevel = waterCauldron ? state.getValue(LayeredCauldronBlock.LEVEL) : 0;
+
+        if (waterCauldron && waterFillLevel >= LayeredCauldronBlock.MAX_FILL_LEVEL)
+            return false;
+
+        for (StorageView<FluidVariant> view : source) {
+            if (view.isResourceBlank())
+                continue;
+
+            FluidVariant fluid = view.getResource();
+
+            boolean isWater = fluid.isOf(Fluids.WATER);
+            boolean isLava = fluid.isOf(Fluids.LAVA);
+
+            if (!isWater && !isLava) // only supports these 2 fluids
+                continue;
+
+            if (isLava && !emptyCauldron) // lava requires empty cauldron
+                continue;
+
+            long transferAmount = isWater ? 27000 : 81000;
+
+            if (view.getAmount() < transferAmount)
+                continue;
+
+            // Simulate extraction
+            long simulatedAmount;
+            try (Transaction simulation = Transaction.openOuter()) {
+                simulatedAmount = source.extract(fluid, transferAmount, simulation);
+            }
+
+            if (simulatedAmount != transferAmount)
+                continue;
+
+            // if successful: actually transfer and  also update cauldron
+            try (Transaction transaction = Transaction.openOuter()) {
+                long extracted = source.extract(fluid, transferAmount, transaction);
+
+                if (extracted != transferAmount)
+                    continue;
+
+                transaction.commit();
+            }
+
+            if (isLava)
+                level.setBlockAndUpdate(pos, Blocks.LAVA_CAULDRON.defaultBlockState());
+            else
+                level.setBlockAndUpdate(pos, Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL,waterFillLevel + 1));
+
+            return true;
+        }
+        return false;
     }
 
 

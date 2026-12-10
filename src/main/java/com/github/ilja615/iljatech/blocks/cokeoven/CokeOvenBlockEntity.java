@@ -176,6 +176,7 @@ public class CokeOvenBlockEntity extends BlockEntity implements TickableBlockEnt
 
     public boolean isValid(ItemStack stack, int slot) {
         if(stack.isEmpty()) return true;
+        if(slot != 0) return false;
 
         Storage<FluidVariant> storage = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
         return storage != null;

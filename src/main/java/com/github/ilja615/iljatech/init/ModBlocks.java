@@ -22,6 +22,7 @@ import com.github.ilja615.iljatech.blocks.rusty.RustingStairsBlock;
 import com.github.ilja615.iljatech.blocks.sifter.PlaceHolderBlock;
 import com.github.ilja615.iljatech.blocks.sifter.RubbleBlock;
 import com.github.ilja615.iljatech.blocks.sifter.SifterBlock;
+import com.github.ilja615.iljatech.blocks.simpletank.SimpleTankBlock;
 import com.github.ilja615.iljatech.blocks.spinningframe.SpinningFrameBlock;
 import com.github.ilja615.iljatech.blocks.squeezer.SqueezerBlock;
 import com.github.ilja615.iljatech.blocks.stampinghammer.HammerBlock;
@@ -64,6 +65,7 @@ public class ModBlocks {
     public static final Block RAW_NICKEL_ORE = registerWithItem("raw_nickel_ore", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_BROWN)));
     public static final Block RAW_ALUMINIUM_ORE = registerWithItem("raw_aluminium_ore", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_GOLD_BLOCK).mapColor(MapColor.COLOR_BROWN)));
     public static final Block RAW_CHROME_ORE = registerWithItem("raw_chrome_ore", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_GOLD_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY)));
+
     public static final Block CRUSHED_RAW_TIN = registerWithItem("crushed_tin_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.COLOR_BLACK)));
     public static final Block CRUSHED_RAW_NICKEL = registerWithItem("crushed_nickel_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.COLOR_BROWN)));
     public static final Block CRUSHED_RAW_ALUMINIUM = registerWithItem("crushed_aluminium_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.COLOR_BROWN)));
@@ -71,6 +73,7 @@ public class ModBlocks {
     public static final Block CRUSHED_RAW_IRON = registerWithItem("crushed_iron_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.RAW_IRON)));
     public static final Block CRUSHED_RAW_GOLD = registerWithItem("crushed_gold_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.GOLD)));
     public static final Block CRUSHED_RAW_COPPER = registerWithItem("crushed_copper_ore", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.COLOR_ORANGE)));
+    public static final Block CRUSHED_PURIFIED_NICKEL = registerWithItem("crushed_purified_nickel", new CrushedOreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL).mapColor(MapColor.COLOR_BROWN)));
 
     public static final Block NAILED_ACACIA_PLANKS = registerWithItem("nailed_acacia_planks", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_PLANKS)));
     public static final Block NAILED_BAMBOO_PLANKS = registerWithItem("nailed_bamboo_planks", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_PLANKS)));
@@ -154,6 +157,7 @@ public class ModBlocks {
     public static final Block WOODEN_FUNNEL = registerWithItem("wooden_funnel", new FunnelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops().strength(1.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final Block TERRACOTTA_PIPE = registerWithItem("terracotta_pipe", new PipeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().strength(1.25F, 2.1F).noOcclusion()));
     public static final Block WOODEN_PIPE = registerWithItem("wooden_pipe", new PipeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).requiresCorrectToolForDrops().strength(1.25F, 4.2F).noOcclusion()));
+    public static final Block GLASS_TANK = registerWithItem("glass_tank", new SimpleTankBlock(BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(Blocks::never).isSuffocating(Blocks::never).isViewBlocking(Blocks::never)));
 
     public static final Block COPPER_ROD = registerWithItem("copper_rod", new AxisRodBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().strength(1.0F, 2.0F).sound(SoundType.COPPER)));
     public static final Block COPPER_WIRE = registerWithItem("copper_wire", new WireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));

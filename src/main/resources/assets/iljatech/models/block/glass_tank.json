@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "iljatech:block/glass_tank_end",
+    "side": "iljatech:block/glass_tank_side"
+  }
+}

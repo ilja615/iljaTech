@@ -61,15 +61,6 @@ public class ModItems {
     public static final Item CRUSHED_LIMESTONE = register("crushed_limestone", new Item(new Item.Properties()));
     public static final Item PEAT = register("peat", new Item(new Item.Properties()));
 
-    public static final Item IRON_DUST = register("iron_dust", new Item(new Item.Properties()));
-    public static final Item GOLD_DUST = register("gold_dust", new Item(new Item.Properties()));
-    public static final Item COPPER_DUST = register("copper_dust", new Item(new Item.Properties()));
-    public static final Item TIN_DUST = register("tin_dust", new Item(new Item.Properties()));
-    public static final Item NICKEL_DUST = register("nickel_dust", new Item(new Item.Properties()));
-    public static final Item ALUMINIUM_DUST = register("aluminium_dust", new Item(new Item.Properties()));
-    public static final Item CHROME_DUST = register("chrome_dust", new Item(new Item.Properties()));
-
-
 
     public static <T extends Item> T register(String name, T item) {
         return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(IljaTech.MOD_ID, name), item);

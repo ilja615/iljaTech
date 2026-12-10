@@ -14,6 +14,7 @@ import com.github.ilja615.iljatech.blocks.pulverizermill.PulverizerMillBlockEnti
 import com.github.ilja615.iljatech.blocks.rollermill.RollerMillBlockEntity;
 import com.github.ilja615.iljatech.blocks.sifter.RubbleBlockEntity;
 import com.github.ilja615.iljatech.blocks.sifter.SifterBlockEntity;
+import com.github.ilja615.iljatech.blocks.simpletank.SimpleTankBlockEntity;
 import com.github.ilja615.iljatech.blocks.spinningframe.SpinningFrameBlockEntity;
 import com.github.ilja615.iljatech.blocks.squeezer.SqueezerBlockEntity;
 import com.github.ilja615.iljatech.blocks.turbine.TurbineBlockEntity;
@@ -62,6 +63,8 @@ public class ModBlockEntityTypes {
             FabricBlockEntityTypeBuilder.create(RubbleBlockEntity::new, ModBlocks.RUBBLE).build());
     public static final BlockEntityType<MechanicalArmBlockEntity> MECHANICAL_ARM = register("mechanical_arm",
             FabricBlockEntityTypeBuilder.create(MechanicalArmBlockEntity::new, ModBlocks.MECHANICAL_ARM).build());
+    public static final BlockEntityType<SimpleTankBlockEntity> SIMPLE_TANK = register("simple_tank",
+            FabricBlockEntityTypeBuilder.create(SimpleTankBlockEntity::new, ModBlocks.GLASS_TANK).build());
 
     public static void registerStorages() {
         ItemStorage.SIDED.registerForBlockEntity(RollerMillBlockEntity::getInventoryProvider, ModBlockEntityTypes.ROLLER_MILL);
@@ -74,11 +77,14 @@ public class ModBlockEntityTypes {
         ItemStorage.SIDED.registerForBlockEntity(SpinningFrameBlockEntity::getInventoryProvider, ModBlockEntityTypes.SPINNING_FRAME);
         ItemStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getInventoryProvider, ModBlockEntityTypes.CARPENTRY);
         ItemStorage.SIDED.registerForBlockEntity(MechanicalArmBlockEntity::getInventoryProvider, ModBlockEntityTypes.MECHANICAL_ARM);
+        ItemStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getInventoryProvider, ModBlockEntityTypes.SIMPLE_TANK);
 
         FluidStorage.SIDED.registerForBlockEntity(CokeOvenBlockEntity::getFluidTankProvider, ModBlockEntityTypes.COKE_OVEN);
         FluidStorage.SIDED.registerForBlockEntity(FunnelBlockEntity::getFluidTankProvider, ModBlockEntityTypes.FUNNEL);
         FluidStorage.SIDED.registerForBlockEntity(SqueezerBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SQUEEZER);
         FluidStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getFluidTankProvider, ModBlockEntityTypes.CARPENTRY);
+        FluidStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SIMPLE_TANK);
+
     }
 
     public static <T extends BlockEntity> BlockEntityType<T> register(String name, BlockEntityType<T> type) {
