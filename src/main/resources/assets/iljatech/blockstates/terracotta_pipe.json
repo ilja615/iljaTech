@@ -1,31 +1,295 @@
+
 {
   "multipart": [
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "uvlock": true}
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "false", "south": "false", "west": "false"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "uvlock": true},
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "false", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "false", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "false", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "false", "south": "false", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "true", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "true", "south": "true", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "true", "south": "true", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "true", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "true", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "true", "south": "true", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "true", "south": "true", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid"},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "y": 90},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_mid", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "false", "south": "false", "west": "false"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend"},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "y": 90},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "y": 180},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "y": 270},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 270},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 270, "y": 90},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 270, "y": 180},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 270, "y": 270},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "false", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 90, "y": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 90, "y": 180},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_bend", "x": 90, "y": 270},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "false", "south": "false", "west": "false"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t"},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "y": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 90, "y": 180},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 90, "y": 270},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 90},
+      "when": {"down": "true", "up": "true", "north": "true", "east": "false", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 90, "y": 90},
+      "when": {"down": "true", "up": "true", "north": "false", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 180},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "false", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t", "x": 180, "y": 90},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "true", "south": "false", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t_alt"},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t_alt", "y": 90},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "true", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t_alt", "y": 180},
+      "when": {"down": "false", "up": "false", "north": "true", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_t_alt", "y": 270},
+      "when": {"down": "false", "up": "false", "north": "false", "east": "true", "south": "true", "west": "true"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner"},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "y": 90},
+      "when": {"down": "false", "up": "true", "north": "false", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "y": 180},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "y": 270},
+      "when": {"down": "false", "up": "true", "north": "true", "east": "true", "south": "false", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "x": 270},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "true", "south": "true", "west": "false"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "x": 270, "y": 90},
+      "when": {"down": "true", "up": "false", "north": "false", "east": "false", "south": "true", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "x": 270, "y": 180},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "false", "south": "false", "west": "true"}
+    },
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_corner", "x": 270, "y": 270},
+      "when": {"down": "true", "up": "false", "north": "true", "east": "true", "south": "false", "west": "false"}
+    },
+
+    {
+      "apply": {"model": "iljatech:block/terracotta_pipe_end"},
       "when": {"down": "true"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": 180, "uvlock": true},
+      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": 180},
       "when": {"up": "true"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "uvlock": true},
-      "when": {"north":  "true"}
+      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90},
+      "when": {"north": "true"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 90, "uvlock": true},
-      "when": {"east":  "true"}
+      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 90},
+      "when": {"east": "true"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 180, "uvlock": true},
-      "when": {"south":  "true"}
+      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 180},
+      "when": {"south": "true"}
     },
     {
-      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 270, "uvlock": true},
-      "when": {"west":  "true"}
+      "apply": {"model": "iljatech:block/terracotta_pipe_end", "x": -90, "y": 270},
+      "when": {"west": "true"}
     }
   ]
 }
