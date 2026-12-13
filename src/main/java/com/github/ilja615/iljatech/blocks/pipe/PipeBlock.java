@@ -17,6 +17,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
@@ -134,6 +135,16 @@ public class PipeBlock extends Block
     public static boolean hasFace(BlockState blockState, Direction direction) {
         BooleanProperty booleanProperty = getFaceProperty(direction);
         return blockState.hasProperty(booleanProperty) && (Boolean)blockState.getValue(booleanProperty);
+    }
+
+    public static ArrayList<Direction> getConnections(BlockState blockState) {
+        ArrayList<Direction> connections = new ArrayList<>();
+        for (Direction direction : Direction.values()) {
+            if (hasFace(blockState, direction)) {
+                connections.add(direction);
+            }
+        }
+        return connections;
     }
 
     public static BooleanProperty getFaceProperty(Direction direction) {
