@@ -1,8 +1,11 @@
 package com.github.ilja615.iljatech.blocks.pipe;
 
+import com.github.ilja615.iljatech.init.ModItems;
+import com.github.ilja615.iljatech.items.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -13,6 +16,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -62,7 +66,23 @@ public class PipeBlock extends Block
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        if (ctx.isHoldingItem(ModItems.BRONZE_WRENCH))
+            return Shapes.block();
+
+        VoxelShape voxelShape = CORE_AABB;
+
+        for (Direction direction : Direction.values()) {
+            if (hasFace(state, direction)) {
+                voxelShape = Shapes.or(voxelShape, OUTLINE_SHAPES.get(direction));
+            }
+        }
+
+        return voxelShape;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         VoxelShape voxelShape = CORE_AABB;
 
         for (Direction direction : Direction.values()) {
@@ -120,7 +140,11 @@ public class PipeBlock extends Block
             if (!pos.relative(direction).equals(neighborPos))
                 continue;
 
-            if (hasFace(state, direction) && !isPipe(level.getBlockState(neighborPos))) {
+            if (hasFace(state, direction)) {
+                BlockState neighborState = level.getBlockState(neighborPos);
+                if (isPipe(neighborState) && PipeBlock.hasFace(neighborState, direction.getOpposite()))
+                    break;
+
                 // disconnect
                 level.setBlockAndUpdate(pos, state.setValue(getFaceProperty(direction), false));
             }
@@ -128,7 +152,7 @@ public class PipeBlock extends Block
         }
     }
 
-    public boolean isPipe(BlockState state) {
+    public static boolean isPipe(BlockState state) {
         return state.getBlock() instanceof PipeBlock;
     }
 
