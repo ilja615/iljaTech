@@ -9,8 +9,8 @@
     }
   },
   "pattern": [
-    "XX",
-    " #"
+    "X",
+    "#"
   ],
   "result": {
     "count": 2,

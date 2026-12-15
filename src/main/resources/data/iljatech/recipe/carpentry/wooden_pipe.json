@@ -6,8 +6,7 @@
     }
   },
   "pattern": [
-    " X",
-    " X"
+    "XXX"
   ],
   "result": {
     "count": 8,

@@ -35,7 +35,7 @@ public class CarpentryScreenHandler extends AbstractContainerMenu {
 
         this.blockEntity = (CarpentryBlockEntity) playerInventory.player.level().getBlockEntity(payload.pos());
         this.context = ContainerLevelAccess.create(this.blockEntity.getLevel(), this.blockEntity.getBlockPos());
-        this.inventory = new SimpleContainer(7);
+        this.inventory = new SimpleContainer(9);
 
         addSlots(playerInventory);
     }
@@ -52,18 +52,20 @@ public class CarpentryScreenHandler extends AbstractContainerMenu {
     }
 
     private void addSlots(Inventory playerInventory) {
-        addSlot(new MaxStackSize1Slot(inventory, 0, 44, 26));
-        addSlot(new MaxStackSize1Slot(inventory, 1, 62, 35));
-        addSlot(new MaxStackSize1Slot(inventory, 2, 26, 35));
-        addSlot(new MaxStackSize1Slot(inventory, 3, 44, 44));
-        addSlot(new Slot(inventory, 4, 8, 17)); // Nails slot
-        addSlot(new Slot(inventory, 5, 148, 35){ // Output slot
+        addSlot(new MaxStackSize1Slot(inventory, 0, 26, 26));
+        addSlot(new MaxStackSize1Slot(inventory, 1, 44, 26));
+        addSlot(new MaxStackSize1Slot(inventory, 2, 62, 26));
+        addSlot(new MaxStackSize1Slot(inventory, 3, 26, 44));
+        addSlot(new MaxStackSize1Slot(inventory, 4, 44, 44));
+        addSlot(new MaxStackSize1Slot(inventory, 5, 62, 44));
+        addSlot(new Slot(inventory, 6, 8, 17)); // Nails slot
+        addSlot(new Slot(inventory, 7, 148, 35){ // Output slot
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
             }
         });
-        addSlot(new FluidItemSlot(inventory, blockEntity.getFluidStorage(), blockEntity::update, 6, 103, 17)); // Fluid slot
+        addSlot(new FluidItemSlot(inventory, blockEntity.getFluidStorage(), blockEntity::update, 8, 103, 17)); // Fluid slot
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
@@ -72,7 +74,7 @@ public class CarpentryScreenHandler extends AbstractContainerMenu {
     @Override
     public void clicked(int slotIndex, int button, ClickType actionType, Player player) {
         ItemStack cursorStack = this.getCarried();
-        if (slotIndex == 6) {
+        if (slotIndex == 8) {
             Storage<FluidVariant> itemFluidStorage = ContainerItemContext.ofPlayerCursor(player, this).find(FluidStorage.ITEM);
             if (itemFluidStorage != null) {
                 if (button == 0) {
@@ -149,7 +151,7 @@ public class CarpentryScreenHandler extends AbstractContainerMenu {
     }
 
     public Tuple<Boolean, String> canHammer() {
-        if (!inventory.getItem(4).isEmpty() && inventory.getItem(4).is(ModItems.IRON_NAILS)) {
+        if (!inventory.getItem(6).isEmpty() && inventory.getItem(6).is(ModItems.IRON_NAILS)) {
             return new Tuple<>(true, "");
         } else {
             return new Tuple<>(false, "Missing Nails");

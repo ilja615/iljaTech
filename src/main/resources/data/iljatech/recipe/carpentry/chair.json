@@ -1,16 +1,16 @@
 {
   "type": "iljatech:carpentry",
   "key": {
-    "#": {
+    "X": {
       "tag": "iljatech:wooden_frames"
     },
-    "X": {
+    "#": {
       "tag": "iljatech:nailed_wooden_boards"
     }
   },
   "pattern": [
-    "X ",
-    " #"
+    "# ",
+    "X#"
   ],
   "result": {
     "count": 3,

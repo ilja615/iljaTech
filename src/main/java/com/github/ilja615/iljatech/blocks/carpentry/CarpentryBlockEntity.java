@@ -43,7 +43,7 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
     public static final Component TITLE = Component.translatable("container." + IljaTech.MOD_ID + ".carpentry");
     private String craftingStatus = "No recipe match.";
 
-    private final SimpleContainer inventory = new SimpleContainer(7) {
+    private final SimpleContainer inventory = new SimpleContainer(9) {
         @Override
         public void setChanged() {
             super.setChanged();
@@ -68,9 +68,9 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
 
     public void hammer() {
         // Planks to nailed boards conversion
-        for (int i = 0; i <= 3; i++) {
+        for (int i = 0; i <= 5; i++) {
             if (inventory.getItem(i).is(ItemTags.PLANKS)) {
-                if (!inventory.getItem(4).isEmpty() && inventory.getItem(4).is(ModItems.IRON_NAILS)) {
+                if (!inventory.getItem(6).isEmpty() && inventory.getItem(6).is(ModItems.IRON_NAILS)) {
                     String key = inventory.getItem(i).getItem().getDescriptionId();
                     String name = key.substring(key.lastIndexOf(".") + 1);
                     ResourceLocation id = ResourceLocation.fromNamespaceAndPath(IljaTech.MOD_ID, "nailed_" + name);
@@ -78,7 +78,7 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
                     level.playSound(null, worldPosition, ModSounds.HAMMER, SoundSource.PLAYERS, 1f, 1f);
 
                     inventory.setItem(i, new ItemStack(BuiltInRegistries.BLOCK.get(id).asItem(), 1));
-                    inventory.getItem(4).shrink(1);
+                    inventory.getItem(6).shrink(1);
                     checkRecipes();
                     break;
                 }
@@ -88,7 +88,7 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
 
     public void saw() {
         // Planks to frames conversion
-        for (int i = 0; i <= 3; i++) {
+        for (int i = 0; i <= 5; i++) {
             if (inventory.getItem(i).is(ItemTags.PLANKS)) {
                 String key = inventory.getItem(i).getItem().getDescriptionId();
                 String name = key.substring(key.lastIndexOf(".") + 1, key.length() - 7); // Removre also the last 7 characters: "_planks"
@@ -109,8 +109,9 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
             return null;
         CarpentryRecipe checkedRecipe = null;
         // Recipe detection and handling
-        CraftingInput input = CraftingInput.of(2, 2, Arrays.asList(
-                inventory.getItem(0), inventory.getItem(1), inventory.getItem(2), inventory.getItem(3)
+        CraftingInput input = CraftingInput.of(3, 2, Arrays.asList(
+                inventory.getItem(0), inventory.getItem(1), inventory.getItem(2),
+                inventory.getItem(3), inventory.getItem(4), inventory.getItem(5)
         ));
         List<RecipeHolder<CarpentryRecipe>> recipes = level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.CARPENTRY_TYPE);
         for (RecipeHolder<CarpentryRecipe> rr : recipes)
@@ -144,20 +145,20 @@ public class CarpentryBlockEntity extends BlockEntity implements ExtendedScreenH
         if (r != null) {
             ItemStack output = r.result().copy();
             // The recipe is finished. The output is handled.
-            if (inventory.getItem(5).isEmpty()) { // 3 is output slot
+            if (inventory.getItem(7).isEmpty()) { // output slot
                 // In this case a new result ItemStack is added with 1 of the result.
-                inventory.setItem(5, output);
-                inventory.getItems().subList(0, 4).forEach(itemStack -> {
+                inventory.setItem(7, output);
+                inventory.getItems().subList(0, 6).forEach(itemStack -> {
                     itemStack.shrink(1);
                 });
                 fluidStorage.amount -= r.fluidAmount();
                 this.craftingStatus = "No recipe match.";
                 update();
-            } else if (inventory.getItem(5).getItem() == output.getItem() &&
-                    inventory.getItem(5).getCount() + output.getCount() <= inventory.getItem(5).getMaxStackSize()) {
+            } else if (inventory.getItem(7).getItem() == output.getItem() &&
+                    inventory.getItem(7).getCount() + output.getCount() <= inventory.getItem(7).getMaxStackSize()) {
                 // In this case the result ItemStack is added to what was already there
-                inventory.getItem(5).grow(output.getCount());
-                inventory.getItems().subList(0, 4).forEach(itemStack -> {
+                inventory.getItem(7).grow(output.getCount());
+                inventory.getItems().subList(0, 6).forEach(itemStack -> {
                     itemStack.shrink(1);
                 });
                 fluidStorage.amount -= r.fluidAmount();

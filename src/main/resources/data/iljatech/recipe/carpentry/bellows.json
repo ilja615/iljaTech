@@ -9,8 +9,7 @@
     }
   },
   "pattern": [
-    "L#",
-    "#L"
+    "#L#"
   ],
   "result": {
     "count": 1,

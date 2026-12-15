@@ -9,12 +9,12 @@
     }
   },
   "pattern": [
-    "X ",
-    " #"
+    "XXX",
+    "###"
   ],
   "result": {
-    "count": 6,
+    "count": 16,
     "id": "iljatech:conveyor_belt"
   },
-  "fluid_amount": 27000
+  "fluid_amount": 8100
 }
