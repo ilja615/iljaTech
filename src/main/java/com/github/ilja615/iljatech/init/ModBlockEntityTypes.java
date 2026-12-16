@@ -7,7 +7,6 @@ import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenBlockEntity;
 import com.github.ilja615.iljatech.blocks.conveyorbelt.ConveyorBeltBlockEntity;
 import com.github.ilja615.iljatech.blocks.firebox.FireboxBlockEntity;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryBlockEntity;
-import com.github.ilja615.iljatech.blocks.funnel.FunnelBlockEntity;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchBlockEntity;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmBlockEntity;
 import com.github.ilja615.iljatech.blocks.pulverizermill.PulverizerMillBlockEntity;
@@ -45,8 +44,6 @@ public class ModBlockEntityTypes {
             FabricBlockEntityTypeBuilder.create(ItemHatchBlockEntity::new, ModBlocks.ITEM_HATCH).build());
     public static final BlockEntityType<WindmillBlockEntity> WINDMILL = register("windmill",
             FabricBlockEntityTypeBuilder.create(WindmillBlockEntity::new, ModBlocks.WINDMILL).build());
-    public static final BlockEntityType<FunnelBlockEntity> FUNNEL = register("funnel",
-            FabricBlockEntityTypeBuilder.create(FunnelBlockEntity::new, ModBlocks.FUNNEL, ModBlocks.WOODEN_FUNNEL).build());
     public static final BlockEntityType<ConveyorBeltBlockEntity> CONVEYOR_BELT = register("conveyor_belt",
             FabricBlockEntityTypeBuilder.create(ConveyorBeltBlockEntity::new, ModBlocks.CONVEYOR_BELT).build());
     public static final BlockEntityType<PulverizerMillBlockEntity> PULVERIZER_MILL = register("pulverizer_mill",
@@ -80,7 +77,6 @@ public class ModBlockEntityTypes {
         ItemStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getInventoryProvider, ModBlockEntityTypes.SIMPLE_TANK);
 
         FluidStorage.SIDED.registerForBlockEntity(CokeOvenBlockEntity::getFluidTankProvider, ModBlockEntityTypes.COKE_OVEN);
-        FluidStorage.SIDED.registerForBlockEntity(FunnelBlockEntity::getFluidTankProvider, ModBlockEntityTypes.FUNNEL);
         FluidStorage.SIDED.registerForBlockEntity(SqueezerBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SQUEEZER);
         FluidStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getFluidTankProvider, ModBlockEntityTypes.CARPENTRY);
         FluidStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SIMPLE_TANK);

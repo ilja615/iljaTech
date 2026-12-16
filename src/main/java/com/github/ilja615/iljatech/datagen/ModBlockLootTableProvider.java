@@ -89,8 +89,6 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(ModBlocks.LIMESTONE_STAIRS);
         dropSelf(ModBlocks.LIMESTONE_WALL);
         createSlabItemTable(ModBlocks.LIMESTONE_SLAB);
-        dropSelf(ModBlocks.FUNNEL);
-        dropSelf(ModBlocks.WOODEN_FUNNEL);
         dropSelf(ModBlocks.STEEL_PIPE);
         dropSelf(ModBlocks.WOODEN_PIPE);
         dropSelf(ModBlocks.TERRACOTTA_PIPE);

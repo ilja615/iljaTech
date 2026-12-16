@@ -8,7 +8,6 @@ import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenBlock;
 import com.github.ilja615.iljatech.blocks.conveyorbelt.ConveyorBeltBlock;
 import com.github.ilja615.iljatech.blocks.firebox.FireboxBlock;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryBlock;
-import com.github.ilja615.iljatech.blocks.funnel.FunnelBlock;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchBlock;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmBlock;
 import com.github.ilja615.iljatech.blocks.pipe.PipeBlock;
@@ -154,8 +153,6 @@ public class ModBlocks {
     public static final Block BLUEPRINT_TABLE = registerWithItem("blueprint_table", new BlueprintTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3.0F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
 
     public static final Block STEEL_PIPE = registerWithItem("steel_pipe", new PipeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.COPPER).noOcclusion()));
-    public static final Block FUNNEL = registerWithItem("funnel", new FunnelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).requiresCorrectToolForDrops().strength(1.0F, 2.0F).sound(SoundType.DECORATED_POT).noOcclusion()));
-    public static final Block WOODEN_FUNNEL = registerWithItem("wooden_funnel", new FunnelBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).requiresCorrectToolForDrops().strength(1.0F, 4.0F).sound(SoundType.WOOD).noOcclusion()));
     public static final Block TERRACOTTA_PIPE = registerWithItem("terracotta_pipe", new PipeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().strength(1.25F, 2.1F).noOcclusion()));
     public static final Block WOODEN_PIPE = registerWithItem("wooden_pipe", new PipeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).requiresCorrectToolForDrops().strength(1.25F, 4.2F).noOcclusion()));
     public static final Block GLASS_TANK = registerWithItem("glass_tank", new SimpleTankBlock(BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(Blocks::never).isSuffocating(Blocks::never).isViewBlocking(Blocks::never)));

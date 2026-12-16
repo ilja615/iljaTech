@@ -36,7 +36,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.GEARBOX).add(ModBlocks.ROLLER_MILL).add(ModBlocks.DRILL)
                 .add(ModBlocks.COPPER_WIRE).add(ModBlocks.FIRE_BRICKS).add(ModBlocks.FIREBOX).add(ModBlocks.FOUNDRY)
                 .add(ModBlocks.CLINKER_BRICKS).add(ModBlocks.COKE_OVEN)
-                .add(ModBlocks.TERRACOTTA_PIPE).add(ModBlocks.STEEL_PIPE)
+                .add(ModBlocks.TERRACOTTA_PIPE).add(ModBlocks.STEEL_PIPE).add(ModBlocks.TERRACOTTA_PIPE_PUMPS).add(ModBlocks.STEEL_PIPE_PUMPS)
                 .add(ModBlocks.LIMESTONE).add(ModBlocks.LIMESTONE_SLAB).add(ModBlocks.LIMESTONE_STAIRS).add(ModBlocks.LIMESTONE_WALL)
                 .add(ModBlocks.IRON_SHEETMETAL).add(ModBlocks.IRON_SHEETMETAL_SLAB).add(ModBlocks.IRON_SHEETMETAL_STAIRS)
                 .add(ModBlocks.EXPOSED_IRON_SHEETMETAL).add(ModBlocks.EXPOSED_IRON_SHEETMETAL_SLAB).add(ModBlocks.EXPOSED_IRON_SHEETMETAL_STAIRS)
@@ -52,7 +52,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.NAILED_BAMBOO_PLANKS).add(ModBlocks.NAILED_BIRCH_PLANKS).add(ModBlocks.NAILED_CHERRY_PLANKS)
                 .add(ModBlocks.NAILED_CRIMSON_PLANKS).add(ModBlocks.NAILED_DARK_OAK_PLANKS).add(ModBlocks.NAILED_JUNGLE_PLANKS)
                 .add(ModBlocks.NAILED_MANGROVE_PLANKS).add(ModBlocks.NAILED_OAK_PLANKS).add(ModBlocks.NAILED_SPRUCE_PLANKS).add(ModBlocks.NAILED_WARPED_PLANKS)
-                .add(ModBlocks.WOODEN_FUNNEL).add(ModBlocks.WOODEN_PIPE);
+                .add(ModBlocks.WOODEN_PIPE).add(ModBlocks.WOODEN_PIPE_PUMPS);
 
         getOrCreateTagBuilder(BlockTags.WALLS)
                 .add(ModBlocks.LIMESTONE_WALL);

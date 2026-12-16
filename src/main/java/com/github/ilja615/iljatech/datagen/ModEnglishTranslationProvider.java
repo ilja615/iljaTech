@@ -124,8 +124,6 @@ public class ModEnglishTranslationProvider extends AbstractModonomiconLanguagePr
         this.add("block.iljatech.steel_pipe", "Steel Pipe");
         this.add("block.iljatech.terracotta_pipe", "Terracotta Pipe");
         this.add("block.iljatech.wooden_pipe", "Wooden Pipe");
-        this.add("block.iljatech.funnel", "Terracotta Funnel");
-        this.add("block.iljatech.wooden_funnel", "Wooden Funnel");
         this.add("block.iljatech.conveyor_belt", "Conveyor Belt");
         this.add("block.iljatech.iron_sheetmetal", "Iron Sheetmetal");
         this.add("block.iljatech.iron_sheetmetal_slab", "Iron Sheetmetal Slab");
