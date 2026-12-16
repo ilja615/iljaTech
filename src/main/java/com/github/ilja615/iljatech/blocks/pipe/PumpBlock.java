@@ -1,20 +1,29 @@
 package com.github.ilja615.iljatech.blocks.pipe;
 
+import com.github.ilja615.iljatech.init.ModBlockEntityTypes;
+import com.github.ilja615.iljatech.util.TickableBlockEntity;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import net.minecraft.Util;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
 
-public class PumpBlock extends PipeBlock {
+public class PumpBlock extends PipeBlock implements EntityBlock {
 
     public static final EnumProperty<PumpType> PUMP_DOWN = EnumProperty.create("pump_down", PumpType.class);
     public static final EnumProperty<PumpType> PUMP_UP = EnumProperty.create("pump_up", PumpType.class);
@@ -31,6 +40,18 @@ public class PumpBlock extends PipeBlock {
         enumMap.put(Direction.UP, PUMP_UP);
         enumMap.put(Direction.DOWN, PUMP_DOWN);
     }));
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return ModBlockEntityTypes.PUMP.create(blockPos, blockState);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
+        return TickableBlockEntity.getTicker(world);
+    }
 
     public PumpBlock(Properties settings) {
         super(settings);

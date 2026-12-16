@@ -134,7 +134,7 @@ public class WrenchItem extends Item implements FabricItem {
                 }
                 // Toggle
                 level.setBlock(blockPos, state.setValue(property, !state.getValue(property)), Block.UPDATE_ALL);
-            } else {
+            } else if (ctx.getPlayer().isShiftKeyDown()) {
                 // Remove connection and also pump
                 // TODO: if there are no more PUMP connections it should become a pipe again
                 level.setBlock(blockPos, state.setValue(property, false).setValue(property2, PumpBlock.PumpType.NONE), Block.UPDATE_ALL);

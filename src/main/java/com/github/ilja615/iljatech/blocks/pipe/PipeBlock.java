@@ -5,6 +5,7 @@ import com.github.ilja615.iljatech.items.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -142,11 +144,23 @@ public class PipeBlock extends Block
 
             if (hasFace(state, direction)) {
                 BlockState neighborState = level.getBlockState(neighborPos);
+                // ToDo: it should also not disconnect if the new neightbor has a fluid container
                 if (isPipe(neighborState) && PipeBlock.hasFace(neighborState, direction.getOpposite()))
                     break;
 
+                BooleanProperty property = getFaceProperty(direction);
+
                 // disconnect
-                level.setBlockAndUpdate(pos, state.setValue(getFaceProperty(direction), false));
+                if (state.getBlock() instanceof PumpBlock) {
+                    EnumProperty<PumpBlock.PumpType> property2 = PumpBlock.getFacePumpProperty(direction);
+                    PumpBlock.PumpType type = state.getValue(property2);
+
+                    // TODO: if there are no more PUMP connections it should become a pipe again
+                    level.setBlock(pos, state.setValue(property, false).setValue(property2, PumpBlock.PumpType.NONE), Block.UPDATE_ALL);
+                    level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d,
+                            new ItemStack(PumpItem.getPumpItem(type), 1)));
+                } else
+                    level.setBlockAndUpdate(pos, state.setValue(property, false));
             }
             break;
         }

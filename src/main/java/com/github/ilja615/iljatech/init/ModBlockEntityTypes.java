@@ -9,6 +9,7 @@ import com.github.ilja615.iljatech.blocks.firebox.FireboxBlockEntity;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryBlockEntity;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchBlockEntity;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmBlockEntity;
+import com.github.ilja615.iljatech.blocks.pipe.PumpBlockEntity;
 import com.github.ilja615.iljatech.blocks.pulverizermill.PulverizerMillBlockEntity;
 import com.github.ilja615.iljatech.blocks.rollermill.RollerMillBlockEntity;
 import com.github.ilja615.iljatech.blocks.sifter.RubbleBlockEntity;
@@ -62,6 +63,8 @@ public class ModBlockEntityTypes {
             FabricBlockEntityTypeBuilder.create(MechanicalArmBlockEntity::new, ModBlocks.MECHANICAL_ARM).build());
     public static final BlockEntityType<SimpleTankBlockEntity> SIMPLE_TANK = register("simple_tank",
             FabricBlockEntityTypeBuilder.create(SimpleTankBlockEntity::new, ModBlocks.GLASS_TANK).build());
+    public static final BlockEntityType<PumpBlockEntity> PUMP = register("pump",
+            FabricBlockEntityTypeBuilder.create(PumpBlockEntity::new, ModBlocks.WOODEN_PIPE_PUMPS, ModBlocks.TERRACOTTA_PIPE_PUMPS, ModBlocks.STEEL_PIPE_PUMPS).build());
 
     public static void registerStorages() {
         ItemStorage.SIDED.registerForBlockEntity(RollerMillBlockEntity::getInventoryProvider, ModBlockEntityTypes.ROLLER_MILL);
@@ -80,7 +83,6 @@ public class ModBlockEntityTypes {
         FluidStorage.SIDED.registerForBlockEntity(SqueezerBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SQUEEZER);
         FluidStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getFluidTankProvider, ModBlockEntityTypes.CARPENTRY);
         FluidStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SIMPLE_TANK);
-
     }
 
     public static <T extends BlockEntity> BlockEntityType<T> register(String name, BlockEntityType<T> type) {
