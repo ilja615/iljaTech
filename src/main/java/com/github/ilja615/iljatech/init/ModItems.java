@@ -1,6 +1,7 @@
 package com.github.ilja615.iljatech.init;
 
 import com.github.ilja615.iljatech.IljaTech;
+import com.github.ilja615.iljatech.blocks.pipe.PumpItem;
 import com.github.ilja615.iljatech.items.HammerItem;
 import com.github.ilja615.iljatech.items.SawItem;
 import com.github.ilja615.iljatech.items.WrenchItem;
@@ -42,6 +43,8 @@ public class ModItems {
     public static final Item IRON_NAILS = register("iron_nails", new Item(new Item.Properties()));
     public static final Item IRON_CYLINDER = register("iron_cylinder", new Item(new Item.Properties()));
     public static final Item BRONZE_WRENCH = register("bronze_wrench", new WrenchItem(new Item.Properties().durability(128)));
+
+    public static final Item TIN_PUMP = register("tin_pump", new PumpItem(new Item.Properties()));
 
     public static final Item FIRE_CLAY_BALL = register("fire_clay_ball", new Item(new Item.Properties()));
     public static final Item FIRE_BRICK = register("fire_brick", new Item(new Item.Properties()));

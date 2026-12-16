@@ -3,19 +3,26 @@ package com.github.ilja615.iljatech.datagen;
 import com.github.ilja615.iljatech.blocks.CrushedOreBlock;
 import com.github.ilja615.iljatech.blocks.FlaxBlock;
 import com.github.ilja615.iljatech.blocks.SawDustBlock;
+import com.github.ilja615.iljatech.blocks.pipe.PumpBlock;
+import com.github.ilja615.iljatech.blocks.pipe.PumpItem;
 import com.github.ilja615.iljatech.blocks.pulverizermill.PulverizerMillBlock;
 import com.github.ilja615.iljatech.init.ModBlocks;
 import com.github.ilja615.iljatech.init.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -122,6 +129,9 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
         add(ModBlocks.CRUSHED_RAW_GOLD, this::crushedOreDrops);
         add(ModBlocks.CRUSHED_RAW_NICKEL, this::crushedOreDrops);
         add(ModBlocks.CRUSHED_RAW_TIN, this::crushedOreDrops);
+        add(ModBlocks.WOODEN_PIPE_PUMPS, block -> this.createPumpDrops(block, ModBlocks.WOODEN_PIPE.asItem()));
+        add(ModBlocks.TERRACOTTA_PIPE_PUMPS, block -> this.createPumpDrops(block, ModBlocks.TERRACOTTA_PIPE.asItem()));
+        add(ModBlocks.STEEL_PIPE_PUMPS, block -> this.createPumpDrops(block, ModBlocks.STEEL_PIPE.asItem()));
     }
 
     public LootTable.Builder crushedOreDrops(Block block) {
@@ -158,5 +168,46 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
                                 .apply(ApplyBonusCount.addOreBonusCount(impl.getOrThrow(Enchantments.FORTUNE)))
                 )
         );
+    }
+
+    public LootTable.Builder createPumpDrops(Block block, Item pipeItem) {
+        LootTable.Builder builder = LootTable.lootTable();
+
+        // Drop one pump for every connected pump face
+        for (Direction direction : Direction.values()) {
+            EnumProperty<PumpBlock.PumpType> property = PumpBlock.getFacePumpProperty(direction);
+
+            for (PumpBlock.PumpType type : PumpBlock.PumpType.values()) {
+                if (type == PumpBlock.PumpType.NONE) {
+                    continue;
+                }
+
+                Item pumpItem = PumpItem.getPumpItem(type);
+
+                builder.withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1.0F))
+                                .add(
+                                        (LootPoolEntryContainer.Builder<?>) this.applyExplosionDecay(
+                                                block,
+                                                LootItem.lootTableItem(pumpItem)
+                                                        .when(
+                                                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                                                        .setProperties(
+                                                                                StatePropertiesPredicate.Builder.properties()
+                                                                                        .hasProperty(property, type)
+                                                                        )
+                                                        )
+                                        )
+                                )
+                );
+            }
+        }
+        builder.withPool(
+                LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(pipeItem))
+        );
+        return builder;
     }
 }

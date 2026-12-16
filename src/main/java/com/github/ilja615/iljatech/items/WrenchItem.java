@@ -2,9 +2,12 @@ package com.github.ilja615.iljatech.items;
 
 import com.github.ilja615.iljatech.IljaTech;
 import com.github.ilja615.iljatech.blocks.pipe.PipeBlock;
+import com.github.ilja615.iljatech.blocks.pipe.PumpBlock;
+import com.github.ilja615.iljatech.blocks.pipe.PumpItem;
 import com.github.ilja615.iljatech.init.ModEffects;
 import com.github.ilja615.iljatech.init.ModItems;
 import com.github.ilja615.iljatech.init.ModSounds;
+import com.github.ilja615.iljatech.util.DirectionUtil;
 import net.fabricmc.fabric.api.item.v1.FabricItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +25,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
@@ -35,6 +39,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -73,47 +78,69 @@ public class WrenchItem extends Item implements FabricItem {
         BlockState state = ctx.getLevel().getBlockState(blockPos);
         Direction face = ctx.getClickedFace();
 
-        if (!PipeBlock.isPipe(state))
-            return super.useOn(ctx);
+        if (state.getBlock() instanceof PumpBlock)
+            return useOnPump(ctx);
+        
+        if (PipeBlock.isPipe(state))
+            return useOnPipe(ctx);
 
-        Supplier<Direction> connection = () -> {
-        if (face.getAxis() == Direction.Axis.Y) {
-            if (ctx.getClickLocation().x() - blockPos.getX()> 0.75D) return Direction.EAST;
-            if (ctx.getClickLocation().x() - blockPos.getX()< 0.25D) return Direction.WEST;
-            if (ctx.getClickLocation().z() - blockPos.getZ()> 0.75D) return Direction.SOUTH;
-            if (ctx.getClickLocation().z() - blockPos.getZ()< 0.25D) return Direction.NORTH;
-        }
+        return super.useOn(ctx);
+    }
 
-        if (face.getAxis() == Direction.Axis.X) {
-            if (ctx.getClickLocation().y() - blockPos.getY()> 0.75D) return Direction.UP;
-            if (ctx.getClickLocation().y() - blockPos.getY()< 0.25D) return Direction.DOWN;
-            if (ctx.getClickLocation().z() - blockPos.getZ()> 0.75D) return Direction.SOUTH;
-            if (ctx.getClickLocation().z() - blockPos.getZ()< 0.25D) return Direction.NORTH;
-        }
+    public @NotNull InteractionResult useOnPipe(UseOnContext ctx) {
+        Level level = ctx.getLevel();
+        BlockPos blockPos = ctx.getClickedPos();
+        BlockState state = ctx.getLevel().getBlockState(blockPos);
+        Direction connection = DirectionUtil.getClosestDirection(ctx.getClickedFace(), ctx.getClickLocation(), blockPos, false);
 
-        if (face.getAxis() == Direction.Axis.Z) {
-            if (ctx.getClickLocation().y() - blockPos.getY()> 0.75D) return Direction.UP;
-            if (ctx.getClickLocation().y() - blockPos.getY()< 0.25D) return Direction.DOWN;
-            if (ctx.getClickLocation().x() - blockPos.getX()> 0.75D) return Direction.EAST;
-            if (ctx.getClickLocation().x() - blockPos.getX()< 0.25D) return Direction.WEST;
-        }
-        // In case clicked on "middle" of face:
-        return ctx.getClickedFace();
-        };
-
-        BooleanProperty property = PipeBlock.getFaceProperty(connection.get());
+        BooleanProperty property = PipeBlock.getFaceProperty(connection);
 
         if (!level.isClientSide) {
-            BlockPos neighborPos = blockPos.relative(connection.get());
+            BlockPos neighborPos = blockPos.relative(connection);
             BlockState neighborState = ctx.getLevel().getBlockState(neighborPos);
             if (PipeBlock.isPipe(neighborState)) {
-                BooleanProperty oppositeProperty = PipeBlock.getFaceProperty(connection.get().getOpposite());
+                BooleanProperty oppositeProperty = PipeBlock.getFaceProperty(connection.getOpposite());
                 // Toggle also the neighbor if opposing connections were equal (both connected or both disconnected)
                 if (neighborState.getValue(oppositeProperty) == state.getValue(property))
                     level.setBlock(neighborPos, neighborState.setValue(oppositeProperty, !neighborState.getValue(oppositeProperty)), Block.UPDATE_ALL);
             }
             // Toggle
             level.setBlock(blockPos, state.setValue(property, !state.getValue(property)), Block.UPDATE_ALL);
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    public @NotNull InteractionResult useOnPump(UseOnContext ctx) {
+        Level level = ctx.getLevel();
+        BlockPos blockPos = ctx.getClickedPos();
+        BlockState state = ctx.getLevel().getBlockState(blockPos);
+        Direction connection = DirectionUtil.getClosestDirection(ctx.getClickedFace(), ctx.getClickLocation(), blockPos, false);
+
+        BooleanProperty property = PumpBlock.getFaceProperty(connection);
+        EnumProperty<PumpBlock.PumpType> property2 = PumpBlock.getFacePumpProperty(connection);
+
+        PumpBlock.PumpType type = state.getValue(property2);
+
+        if (!level.isClientSide) {
+            if (type.equals(PumpBlock.PumpType.NONE)) {
+                BlockPos neighborPos = blockPos.relative(connection);
+                BlockState neighborState = ctx.getLevel().getBlockState(neighborPos);
+                if (PipeBlock.isPipe(neighborState)) {
+                    BooleanProperty oppositeProperty = PipeBlock.getFaceProperty(connection.getOpposite());
+                    // Toggle also the neighbor if opposing connections were equal (both connected or both disconnected)
+                    if (neighborState.getValue(oppositeProperty) == state.getValue(property))
+                        level.setBlock(neighborPos, neighborState.setValue(oppositeProperty, !neighborState.getValue(oppositeProperty)), Block.UPDATE_ALL);
+                }
+                // Toggle
+                level.setBlock(blockPos, state.setValue(property, !state.getValue(property)), Block.UPDATE_ALL);
+            } else {
+                // Remove connection and also pump
+                // TODO: if there are no more PUMP connections it should become a pipe again
+                level.setBlock(blockPos, state.setValue(property, false).setValue(property2, PumpBlock.PumpType.NONE), Block.UPDATE_ALL);
+                level.addFreshEntity(new ItemEntity(level, blockPos.getX() + 0.5d, blockPos.getY() + 0.5d, blockPos.getZ() + 0.5d,
+                        new ItemStack(PumpItem.getPumpItem(type), 1)));
+            }
         }
 
         return InteractionResult.sidedSuccess(level.isClientSide);

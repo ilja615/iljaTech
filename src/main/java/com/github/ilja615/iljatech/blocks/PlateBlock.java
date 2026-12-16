@@ -1,5 +1,6 @@
 package com.github.ilja615.iljatech.blocks;
 
+import com.github.ilja615.iljatech.util.DirectionUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -79,42 +80,8 @@ public class PlateBlock extends Block implements SimpleWaterloggedBlock
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        BlockPos blockPos = ctx.getClickedPos();
-        if (ctx.getClickedFace().getAxis() == Direction.Axis.Y)
-        {
-            if (ctx.getClickLocation().x() - blockPos.getX() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.EAST);
-            if (ctx.getClickLocation().x() - blockPos.getX() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.WEST);
-            if (ctx.getClickLocation().z() - blockPos.getZ() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.SOUTH);
-            if (ctx.getClickLocation().z() - blockPos.getZ() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.NORTH);
-        }
-        if (ctx.getClickedFace().getAxis() == Direction.Axis.X)
-        {
-            if (ctx.getClickLocation().y() - blockPos.getY() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.UP);
-            if (ctx.getClickLocation().y() - blockPos.getY() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.DOWN);
-            if (ctx.getClickLocation().z() - blockPos.getZ() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.SOUTH);
-            if (ctx.getClickLocation().z() - blockPos.getZ() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.NORTH);
-        }
-        if (ctx.getClickedFace().getAxis() == Direction.Axis.Z)
-        {
-            if (ctx.getClickLocation().y() - blockPos.getY() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.UP);
-            if (ctx.getClickLocation().y() - blockPos.getY() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.DOWN);
-            if (ctx.getClickLocation().x() - blockPos.getX() > 0.75D)
-                return this.defaultBlockState().setValue(FACING, Direction.EAST);
-            if (ctx.getClickLocation().x() - blockPos.getX() < 0.25D)
-                return this.defaultBlockState().setValue(FACING, Direction.WEST);
-        }
-        // In case clicked on "middle" of face:
-        return this.defaultBlockState().setValue(FACING, ctx.getClickedFace().getOpposite());
+        return this.defaultBlockState().setValue(FACING,
+                DirectionUtil.getClosestDirection(ctx.getClickedFace(),ctx.getClickLocation(), ctx.getClickedPos(), true));
     }
 
     // Watterlogging stuff
