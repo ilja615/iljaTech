@@ -1,7 +1,7 @@
 package com.github.ilja615.iljatech.blocks.researchtable;
 
 import com.github.ilja615.iljatech.IljaTech;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;

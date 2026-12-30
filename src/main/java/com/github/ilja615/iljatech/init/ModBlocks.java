@@ -8,6 +8,7 @@ import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenBlock;
 import com.github.ilja615.iljatech.blocks.conveyorbelt.ConveyorBeltBlock;
 import com.github.ilja615.iljatech.blocks.firebox.FireboxBlock;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryBlock;
+import com.github.ilja615.iljatech.blocks.hatch.FluidHatchBlock;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchBlock;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmBlock;
 import com.github.ilja615.iljatech.blocks.pipe.PipeBlock;
@@ -24,6 +25,7 @@ import com.github.ilja615.iljatech.blocks.sifter.RubbleBlock;
 import com.github.ilja615.iljatech.blocks.sifter.SifterBlock;
 import com.github.ilja615.iljatech.blocks.simpletank.SimpleTankBlock;
 import com.github.ilja615.iljatech.blocks.spinningframe.SpinningFrameBlock;
+import com.github.ilja615.iljatech.blocks.sprinklernozzle.SprinklerNozzleBlock;
 import com.github.ilja615.iljatech.blocks.squeezer.SqueezerBlock;
 import com.github.ilja615.iljatech.blocks.stampinghammer.HammerBlock;
 import com.github.ilja615.iljatech.blocks.turbine.TurbineBlock;
@@ -159,6 +161,8 @@ public class ModBlocks {
     public static final Block STEEL_PIPE_PUMPS = register("steel_pipe_pumps", new PumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.COPPER).noOcclusion()));
     public static final Block TERRACOTTA_PIPE_PUMPS = register("terracotta_pipe_pumps", new PumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().strength(1.25F, 2.1F).noOcclusion()));
     public static final Block WOODEN_PIPE_PUMPS = register("wooden_pipe_pumps", new PumpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).sound(SoundType.WOOD).requiresCorrectToolForDrops().strength(1.25F, 4.2F).noOcclusion()));
+    public static final Block FLUID_HATCH = registerWithItem("fluid_hatch", new FluidHatchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
+    public static final Block SPRINKLER_NOZZLE = registerWithItem("sprinkler_nozzle", new SprinklerNozzleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
 
     public static final Block COPPER_ROD = registerWithItem("copper_rod", new AxisRodBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).requiresCorrectToolForDrops().strength(1.0F, 2.0F).sound(SoundType.COPPER)));
     public static final Block COPPER_WIRE = registerWithItem("copper_wire", new WireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL)));

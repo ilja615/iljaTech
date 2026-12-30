@@ -1,6 +1,6 @@
 package com.github.ilja615.iljatech.init;
 
-import com.github.ilja615.iljatech.network.WindRandomizerSeedS2CPayload;
+import com.github.ilja615.iljatech.networking.WindRandomizerSeedS2CPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 public class ModNetworking {

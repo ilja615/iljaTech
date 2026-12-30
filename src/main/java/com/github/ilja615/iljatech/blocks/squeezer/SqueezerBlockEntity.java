@@ -1,13 +1,11 @@
 package com.github.ilja615.iljatech.blocks.squeezer;
 
 import com.github.ilja615.iljatech.IljaTech;
-import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenBlock;
-import com.github.ilja615.iljatech.blocks.cokeoven.CokingRecipe;
 import com.github.ilja615.iljatech.init.ModBlockEntityTypes;
 import com.github.ilja615.iljatech.init.ModBlocks;
 import com.github.ilja615.iljatech.init.ModFluids;
 import com.github.ilja615.iljatech.init.ModRecipeTypes;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import com.github.ilja615.iljatech.util.TickableBlockEntity;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;

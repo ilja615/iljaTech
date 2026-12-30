@@ -4,12 +4,13 @@ import com.github.ilja615.iljatech.IljaTech;
 import com.github.ilja615.iljatech.blocks.carpentry.CarpentryScreenHandler;
 import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenScreenHandler;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryScreenHandler;
+import com.github.ilja615.iljatech.blocks.hatch.FluidHatchScreenHandler;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchScreenHandler;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmScreenHandler;
 import com.github.ilja615.iljatech.blocks.researchtable.BlueprintTableScreenHandler;
 import com.github.ilja615.iljatech.blocks.simpletank.SimpleTankScreenHandler;
 import com.github.ilja615.iljatech.blocks.squeezer.SqueezerScreenHandler;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,6 +38,8 @@ public class ModScreenHandlerTypes {
             register("mechanical_arm", MechanicalArmScreenHandler::new, BlockPosPayload.PACKET_CODEC);
     public static final MenuType<SimpleTankScreenHandler> SIMPLE_TANK =
             register("simple_tank", SimpleTankScreenHandler::new, BlockPosPayload.PACKET_CODEC);
+    public static final MenuType<FluidHatchScreenHandler> FLUID_HATCH =
+            register("fluid_hatch", FluidHatchScreenHandler::new, BlockPosPayload.PACKET_CODEC);
 
     public static <T extends AbstractContainerMenu, D extends CustomPacketPayload> ExtendedScreenHandlerType<T, D> register(String name, ExtendedScreenHandlerType.ExtendedFactory<T, D> factory, StreamCodec<? super RegistryFriendlyByteBuf, D> codec) {
         return Registry.register(BuiltInRegistries.MENU, ResourceLocation.fromNamespaceAndPath(IljaTech.MOD_ID, name), new ExtendedScreenHandlerType<>(factory, codec));

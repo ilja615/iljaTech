@@ -2,7 +2,7 @@ package com.github.ilja615.iljatech.blocks.hatch;
 
 import com.github.ilja615.iljatech.init.ModBlocks;
 import com.github.ilja615.iljatech.init.ModScreenHandlerTypes;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -27,9 +27,7 @@ public class ItemHatchScreenHandler extends AbstractContainerMenu {
         this.blockEntity = blockEntity;
         this.context = ContainerLevelAccess.create(this.blockEntity.getLevel(), this.blockEntity.getBlockPos());
 
-        for (int i = 0; i < 5; i++) {
-            addSlot(new Slot(inventory, i, 44 + (i * 18), 20));
-        }
+        addSlot(new Slot(inventory, 0, 80, 20));
 
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);

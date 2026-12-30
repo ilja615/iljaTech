@@ -2,7 +2,7 @@ package com.github.ilja615.iljatech;
 
 import com.github.ilja615.iljatech.blocks.windmill.Wind;
 import com.github.ilja615.iljatech.init.*;
-import com.github.ilja615.iljatech.network.WindRandomizerSeedS2CPayload;
+import com.github.ilja615.iljatech.networking.WindRandomizerSeedS2CPayload;
 import com.github.ilja615.iljatech.worldgen.BiomeModificationEvent;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;

@@ -3,11 +3,8 @@ package com.github.ilja615.iljatech;
 import com.github.ilja615.iljatech.blocks.windmill.Wind;
 import com.github.ilja615.iljatech.color.SpinningFrameColorProvider;
 import com.github.ilja615.iljatech.init.*;
-import com.github.ilja615.iljatech.network.WindRandomizerSeedS2CPayload;
-import com.github.ilja615.iljatech.particles.StarParticle;
-import com.github.ilja615.iljatech.particles.SteamParticle;
-import com.github.ilja615.iljatech.particles.WindLeadingParticle;
-import com.github.ilja615.iljatech.particles.WindParticle;
+import com.github.ilja615.iljatech.networking.WindRandomizerSeedS2CPayload;
+import com.github.ilja615.iljatech.particles.*;
 import com.github.ilja615.iljatech.renderer.*;
 import com.github.ilja615.iljatech.screen.*;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,6 +13,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
@@ -51,6 +49,7 @@ public class IljaTechClient implements ClientModInitializer {
 		ParticleFactoryRegistry.getInstance().register(ModParticles.STEAM, SteamParticle.Factory::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticles.WIND, WindParticle.Factory::new);
 		ParticleFactoryRegistry.getInstance().register(ModParticles.WIND_LEADING, WindLeadingParticle.Factory::new);
+		ParticleFactoryRegistry.getInstance().register(ModParticles.FLUID_DROP, (spriteSet) -> new FluidDropParticle.Factory());
 
 		// Bind screen to Handler
 		MenuScreens.register(ModScreenHandlerTypes.FOUNDRY, FoundryScreen::new);
@@ -61,6 +60,7 @@ public class IljaTechClient implements ClientModInitializer {
 		MenuScreens.register(ModScreenHandlerTypes.RESEARCH, BlueprintSelectionScreen::new);
 		MenuScreens.register(ModScreenHandlerTypes.MECHANICAL_ARM, MechanicalArmScreen::new);
 		MenuScreens.register(ModScreenHandlerTypes.SIMPLE_TANK, SimpleTankScreen::new);
+		MenuScreens.register(ModScreenHandlerTypes.FLUID_HATCH, FluidHatchScreen::new);
 
 		// Register fluid render handlers
 		FluidRenderHandlerRegistry.INSTANCE.register(ModFluids.STILL_CREOSOTE_OIL, ModFluids.FLOWING_CREOSOTE_OIL, new SimpleFluidRenderHandler(

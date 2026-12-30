@@ -3,7 +3,7 @@ package com.github.ilja615.iljatech.blocks.carpentry;
 import com.github.ilja615.iljatech.IljaTech;
 import com.github.ilja615.iljatech.blocks.SawDustBlock;
 import com.github.ilja615.iljatech.init.*;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage;

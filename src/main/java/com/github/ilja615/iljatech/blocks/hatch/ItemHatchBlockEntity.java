@@ -2,7 +2,7 @@ package com.github.ilja615.iljatech.blocks.hatch;
 
 import com.github.ilja615.iljatech.IljaTech;
 import com.github.ilja615.iljatech.init.ModBlockEntityTypes;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.minecraft.core.BlockPos;
@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 public class ItemHatchBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<BlockPosPayload> {
     public static final Component TITLE = Component.translatable("container." + IljaTech.MOD_ID + ".item_hatch");
 
-    private final SimpleContainer inventory = new SimpleContainer(5) {
+    private final SimpleContainer inventory = new SimpleContainer(1) {
         @Override
         public void setChanged() {
             super.setChanged();

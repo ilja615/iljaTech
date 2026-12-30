@@ -7,6 +7,7 @@ import com.github.ilja615.iljatech.blocks.cokeoven.CokeOvenBlockEntity;
 import com.github.ilja615.iljatech.blocks.conveyorbelt.ConveyorBeltBlockEntity;
 import com.github.ilja615.iljatech.blocks.firebox.FireboxBlockEntity;
 import com.github.ilja615.iljatech.blocks.foundry.FoundryBlockEntity;
+import com.github.ilja615.iljatech.blocks.hatch.FluidHatchBlockEntity;
 import com.github.ilja615.iljatech.blocks.hatch.ItemHatchBlockEntity;
 import com.github.ilja615.iljatech.blocks.mechanical_arm.MechanicalArmBlockEntity;
 import com.github.ilja615.iljatech.blocks.pipe.PumpBlockEntity;
@@ -16,6 +17,7 @@ import com.github.ilja615.iljatech.blocks.sifter.RubbleBlockEntity;
 import com.github.ilja615.iljatech.blocks.sifter.SifterBlockEntity;
 import com.github.ilja615.iljatech.blocks.simpletank.SimpleTankBlockEntity;
 import com.github.ilja615.iljatech.blocks.spinningframe.SpinningFrameBlockEntity;
+import com.github.ilja615.iljatech.blocks.sprinklernozzle.SprinklerNozzleBlockEntity;
 import com.github.ilja615.iljatech.blocks.squeezer.SqueezerBlockEntity;
 import com.github.ilja615.iljatech.blocks.turbine.TurbineBlockEntity;
 import com.github.ilja615.iljatech.blocks.windmill.WindmillBlockEntity;
@@ -65,6 +67,10 @@ public class ModBlockEntityTypes {
             FabricBlockEntityTypeBuilder.create(SimpleTankBlockEntity::new, ModBlocks.GLASS_TANK).build());
     public static final BlockEntityType<PumpBlockEntity> PUMP = register("pump",
             FabricBlockEntityTypeBuilder.create(PumpBlockEntity::new, ModBlocks.WOODEN_PIPE_PUMPS, ModBlocks.TERRACOTTA_PIPE_PUMPS, ModBlocks.STEEL_PIPE_PUMPS).build());
+    public static final BlockEntityType<FluidHatchBlockEntity> FLUID_HATCH = register("fluid_hatch",
+            FabricBlockEntityTypeBuilder.create(FluidHatchBlockEntity::new, ModBlocks.FLUID_HATCH).build());
+    public static final BlockEntityType<SprinklerNozzleBlockEntity> SPRINKLER_NOZZLE = register("sprinkler_nozzle",
+            FabricBlockEntityTypeBuilder.create(SprinklerNozzleBlockEntity::new, ModBlocks.SPRINKLER_NOZZLE).build());
 
     public static void registerStorages() {
         ItemStorage.SIDED.registerForBlockEntity(RollerMillBlockEntity::getInventoryProvider, ModBlockEntityTypes.ROLLER_MILL);
@@ -78,11 +84,14 @@ public class ModBlockEntityTypes {
         ItemStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getInventoryProvider, ModBlockEntityTypes.CARPENTRY);
         ItemStorage.SIDED.registerForBlockEntity(MechanicalArmBlockEntity::getInventoryProvider, ModBlockEntityTypes.MECHANICAL_ARM);
         ItemStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getInventoryProvider, ModBlockEntityTypes.SIMPLE_TANK);
+        ItemStorage.SIDED.registerForBlockEntity(FluidHatchBlockEntity::getInventoryProvider, ModBlockEntityTypes.FLUID_HATCH);
 
         FluidStorage.SIDED.registerForBlockEntity(CokeOvenBlockEntity::getFluidTankProvider, ModBlockEntityTypes.COKE_OVEN);
         FluidStorage.SIDED.registerForBlockEntity(SqueezerBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SQUEEZER);
         FluidStorage.SIDED.registerForBlockEntity(CarpentryBlockEntity::getFluidTankProvider, ModBlockEntityTypes.CARPENTRY);
         FluidStorage.SIDED.registerForBlockEntity(SimpleTankBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SIMPLE_TANK);
+        FluidStorage.SIDED.registerForBlockEntity(FluidHatchBlockEntity::getFluidTankProvider, ModBlockEntityTypes.FLUID_HATCH);
+        FluidStorage.SIDED.registerForBlockEntity(SprinklerNozzleBlockEntity::getFluidTankProvider, ModBlockEntityTypes.SPRINKLER_NOZZLE);
     }
 
     public static <T extends BlockEntity> BlockEntityType<T> register(String name, BlockEntityType<T> type) {

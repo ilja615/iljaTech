@@ -34,7 +34,7 @@ public class PumpBlockEntity extends BlockEntity implements TickableBlockEntity 
 
     @Override
     public void tick() {
-        if (ticks++ > 5) {
+        if (ticks++ > 10) {
             ticks = 0;
             for (Direction face : Direction.values()) {
                 if (this.getBlockState().getValue(PumpBlock.getFacePumpProperty(face)).equals(PumpBlock.PumpType.NONE))
@@ -71,6 +71,7 @@ public class PumpBlockEntity extends BlockEntity implements TickableBlockEntity 
 
                     ArrayList<Direction> connections = PipeBlock.getConnections(nextState);
                     Collections.shuffle(connections); // For now it uses randomness.
+                    // TODO: make it continue to another direction if one is not possible
                     for (Direction pipeDir : connections) {
                         if (pipeDir.getOpposite() == thisDirection)
                             continue;

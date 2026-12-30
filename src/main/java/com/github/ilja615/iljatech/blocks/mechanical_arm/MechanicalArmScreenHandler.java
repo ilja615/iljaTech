@@ -1,13 +1,8 @@
 package com.github.ilja615.iljatech.blocks.mechanical_arm;
 
-import com.github.ilja615.iljatech.blocks.carpentry.CarpentryBlockEntity;
 import com.github.ilja615.iljatech.init.ModBlocks;
-import com.github.ilja615.iljatech.init.ModItems;
 import com.github.ilja615.iljatech.init.ModScreenHandlerTypes;
-import com.github.ilja615.iljatech.network.BlockPosPayload;
-import com.github.ilja615.iljatech.util.FluidItemSlot;
-import com.github.ilja615.iljatech.util.MaxStackSize1Slot;
-import net.minecraft.util.Tuple;
+import com.github.ilja615.iljatech.networking.BlockPosPayload;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

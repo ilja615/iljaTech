@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "input=false": {
+      "model": "iljatech:block/fluid_hatch_output"
+    },
+    "input=true": {
+      "model": "iljatech:block/fluid_hatch_input"
+    }
+  }
+}

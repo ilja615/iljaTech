@@ -1,8 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "iljatech:block/coke_oven_closed_off",
-      "x": 90
+    "input=false": {
+      "model": "iljatech:block/item_hatch_output"
+    },
+    "input=true": {
+      "model": "iljatech:block/item_hatch_input"
     }
   }
 }

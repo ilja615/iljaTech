@@ -1,4 +1,4 @@
-package com.github.ilja615.iljatech.network;
+package com.github.ilja615.iljatech.networking;
 
 import com.github.ilja615.iljatech.IljaTech;
 import net.minecraft.core.BlockPos;
